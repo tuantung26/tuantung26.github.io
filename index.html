@@ -41,6 +41,40 @@ section {padding:46px 0;border-top:1px solid var(--line)}
 .profile {display:grid;grid-template-columns:1fr 1fr;gap:28px}
 footer {padding:10px 0 32px}
 @media(max-width:620px){.grid,.profile{grid-template-columns:1fr}}
+
+:root {--bg:#0c1217;--panel:#121d22;--text:#f4f7f1;--muted:#bdcbc8;--line:#2e4146;--accent:#bcf6d4}
+body {background:radial-gradient(ellipse 68% 38rem at 81% 13rem,#18342f 0%,transparent 78%),var(--bg)}
+.wrap {width:min(1170px,calc(100% - 40px))}
+header {background:#0c1217}
+.hero {min-height:590px;display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:46px 0 56px}
+.hero-copy {position:relative;z-index:1}
+h1 {font-size:clamp(3.25rem,7vw,6.35rem);line-height:1.02;margin:12px 0 22px}
+h1 span {display:block;color:var(--accent)}
+.lead {max-width:32rem}
+.portrait {margin:0;position:relative;isolation:isolate;aspect-ratio:4/4.7;overflow:hidden;border:1px solid #ffffff26;border-radius:48% 48% 18px 18px / 26% 26% 18px 18px;background:#1a3932}
+.portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:53% 57%}
+.portrait::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0c1719e8 0%,transparent 47%),linear-gradient(112deg,#17362f45,transparent 52%,#142c2a40)}
+section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
+.card {background:linear-gradient(145deg,#19292c,var(--panel) 72%)}
+.featured {background:radial-gradient(ellipse at 100% 0%,#224639,transparent 65%),var(--panel)}
+.button {border-radius:100px;padding:11px 20px}
+@keyframes enter {from {opacity:.2;transform:translateY(18px)} to {opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .hero-copy {animation:enter .75s ease-out both}
+  .portrait {animation:enter .9s .08s ease-out both}
+  .card,.button {transition:transform .22s ease,border-color .22s ease,background-color .22s ease}
+  .card:hover,.card:focus-within {transform:translateY(-4px);border-color:#84a897}
+  .button:hover {transform:translateY(-2px)}
+  @supports (animation-timeline:view()) {
+    section {animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  }
+}
+@media(max-width:720px) {
+  .hero {grid-template-columns:1fr;min-height:0;padding:52px 0 40px}
+  .portrait {width:min(100%,440px);justify-self:center}
+  h1 {font-size:clamp(3rem,10vw,5.5rem)}
+}
 </style>
 </head>
 <body>
@@ -50,10 +84,15 @@ footer {padding:10px 0 32px}
 </nav></header>
 <main class="wrap" id="top">
 <div class="hero">
+<div class="hero-copy">
 <p class="eyebrow">Applied AI Engineering · Hanoi, Vietnam</p>
-<h1>Ngô Tuấn Tùng</h1>
+<h1>Ngô <span>Tuấn Tùng</span></h1>
 <p class="lead">I build AI workflows that retrieve evidence, use tools, and can be evaluated step by step. My work spans multimodal document retrieval and LLM tool use in robotics.</p>
 <div class="actions"><a class="button" href="#work">View projects</a><a href="https://github.com/tuantung26">GitHub profile</a></div>
+</div>
+<figure class="portrait">
+<img src="portrait.jpg" width="892" height="1267" fetchpriority="high" alt="Ngô Tuấn Tùng smiling and holding a round-bodied string instrument">
+</figure>
 </div>
 <section id="work" aria-labelledby="work-title">
 <h2 id="work-title">Selected projects</h2>
