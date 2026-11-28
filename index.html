@@ -66,15 +66,55 @@ section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
   .card,.button {transition:transform .22s ease,border-color .22s ease,background-color .22s ease}
   .card:hover,.card:focus-within {transform:translateY(-4px);border-color:#84a897}
   .button:hover {transform:translateY(-2px)}
-  @supports (animation-timeline:view()) {
-    section {animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
-  }
 }
 @media(max-width:720px) {
   .hero {grid-template-columns:1fr;min-height:0;padding:52px 0 40px}
   .portrait {width:min(100%,440px);justify-self:center}
   h1 {font-size:clamp(3rem,10vw,5.5rem)}
 }
+
+[hidden] {display:none!important}
+body {min-height:100svh}
+nav a[aria-current="page"] {color:var(--text);text-decoration:underline}
+.deck {width:min(1100px,calc(100% - 154px));min-height:calc(100svh - 125px)}
+.deck section {border-top:0}
+.deck .hero {min-height:min(650px,calc(100svh - 122px))}
+.portrait {border:0;border-radius:0;background:transparent}
+.portrait img {
+  mask-image:linear-gradient(0deg,transparent 1%,#000 24%,#000 88%,transparent 100%),
+             linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);
+  mask-composite:intersect;
+}
+.portrait::after {background:linear-gradient(0deg,#17372e9e,transparent 52%);mask-image:radial-gradient(ellipse at 53% 48%,#000 16%,transparent 73%)}
+.pager button {
+  position:fixed;top:50%;z-index:3;transform:translateY(-50%);
+  display:grid;place-items:center;width:46px;height:46px;padding:0;
+  border:1px solid #58766c;border-radius:50%;background:#182b28;color:var(--accent);
+  font:1.7rem/1 system-ui;cursor:pointer;
+}
+.pager button:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.pager button:not(:disabled):hover {background:#294339;color:white}
+.pager button:disabled {opacity:.24;cursor:default}
+#previous {left:max(12px,calc((100vw - 1270px) / 2))}
+#next {right:max(12px,calc((100vw - 1270px) / 2))}
+.page-count {color:var(--muted);font-variant-numeric:tabular-nums}
+.company-logo {display:block;width:min(100%,228px);height:64px;object-fit:contain;background:#f3f7f4;border-radius:8px;margin-bottom:16px}
+.company-logo.vin {object-fit:cover}
+@keyframes page-in {from {opacity:.3;transform:translateX(var(--enter-x,14px))} to {opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:auto}
+  .deck .page-in {animation:page-in .32s ease-out both}
+  .deck .hero-copy,.deck .portrait {animation:none}
+}
+@media(max-width:720px){
+  .deck {width:calc(100% - 80px)}
+  .deck .hero {min-height:0}
+  .pager button {width:36px;height:36px;font-size:1.3rem}
+  #previous {left:3px}
+  #next {right:3px}
+  .profile {grid-template-columns:1fr}
+}
+@media(max-width:380px){.deck h1 {font-size:2.65rem}}
 </style>
 </head>
 <body>
@@ -82,8 +122,8 @@ section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
 <a class="brand" href="#top">Ngô Tuấn Tùng</a>
 <div><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </nav></header>
-<main class="wrap" id="top">
-<div class="hero">
+<main class="wrap" id="deck">
+<div class="hero" id="top" data-page="Home">
 <div class="hero-copy">
 <p class="eyebrow">Applied AI Engineering · Hanoi, Vietnam</p>
 <h1>Ngô <span>Tuấn Tùng</span></h1>
@@ -94,7 +134,7 @@ section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
 <img src="portrait.jpg" width="892" height="1267" fetchpriority="high" alt="Ngô Tuấn Tùng smiling and holding a round-bodied string instrument">
 </figure>
 </div>
-<section id="work" aria-labelledby="work-title">
+<section id="work" data-page="Projects" aria-labelledby="work-title">
 <h2 id="work-title">Selected projects</h2>
 <div class="grid">
 <article class="card featured">
@@ -118,19 +158,79 @@ section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
 </article>
 </div>
 </section>
-<section id="experience" aria-labelledby="experience-title">
+<section id="experience" data-page="Experience" aria-labelledby="experience-title">
 <h2 id="experience-title">Experience &amp; education</h2>
 <div class="profile">
-<article><h3>AI Engineer Intern</h3><p>FPT Information System · 2026</p><p>Developed LangChain-based RAG chatbots and agent workflows for internal use cases.</p></article>
+<article><img class="company-logo" src="fpt-is.png" alt=""><h3>AI Engineer Intern</h3><p>FPT Information System · 2026</p><p>Developed LangChain-based RAG chatbots and agent workflows for internal use cases.</p></article>
+<article><img class="company-logo vin" src="vinrobotics.png" alt=""><h3>Robotics Intern</h3><p>VinRobotics</p><p>Developed agents for the SO-101 and robots in the RoboDojo benchmark.</p></article>
 <article><h3>Artificial Intelligence</h3><p>FPT University, Hanoi</p><p>70% merit scholarship. Top 4 at the 2026 FPT University Calculus Olympiad.</p></article>
 </div>
 </section>
-<section id="contact" aria-labelledby="contact-title">
+<section id="contact" data-page="Contact" aria-labelledby="contact-title">
 <h2 id="contact-title">Get in touch</h2>
 <p>For AI engineering opportunities and project collaborations.</p>
 <div class="actions"><a class="button" href="mailto:anhtung0x2006@gmail.com">Email me</a><a href="https://github.com/tuantung26">GitHub</a></div>
 </section>
 </main>
-<footer class="wrap"><p>Ngô Tuấn Tùng · Hanoi, Vietnam</p></footer>
+<div class="pager" aria-label="Page navigation" hidden>
+<button id="previous" type="button" aria-label="Previous page" disabled><span aria-hidden="true">‹</span></button>
+<button id="next" type="button" aria-label="Next page"><span aria-hidden="true">›</span></button>
+</div>
+<footer class="wrap"><p class="page-count" aria-live="polite"></p><p>Ngô Tuấn Tùng · Hanoi, Vietnam</p></footer>
+
+<script>
+const deck = document.getElementById('deck');
+const pages = [...deck.querySelectorAll('[data-page]')];
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const count = document.querySelector('.page-count');
+const pageLinks = document.querySelectorAll('nav a[href^="#"]');
+let current = -1;
+
+function showPage() {
+  const index = Math.max(0, pages.findIndex(page => '#' + page.id === location.hash));
+  if (index === current) return;
+
+  const oldPage = pages[current];
+  const focused = document.activeElement;
+  const page = pages[index];
+  const shouldMoveFocus = oldPage?.contains(focused) ||
+    (focused === previous && index === 0) ||
+    (focused === next && index === pages.length - 1);
+
+  page.style.setProperty('--enter-x', index < current ? '-18px' : '18px');
+  current = index;
+  for (const item of pages) {
+    item.hidden = item !== page;
+    item.classList.toggle('page-in', item === page);
+  }
+
+  previous.disabled = index === 0;
+  next.disabled = index === pages.length - 1;
+  for (const link of pageLinks) {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  count.textContent = page.dataset.page + ' · ' + (index + 1) + ' / ' + pages.length;
+  if (shouldMoveFocus) page.querySelector('h1, h2').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+
+function movePage(offset) {
+  const target = pages[current + offset];
+  if (!target) return;
+  history.pushState(null, '', '#' + target.id);
+  showPage();
+}
+
+for (const page of pages) page.querySelector('h1, h2').tabIndex = -1;
+deck.classList.add('deck');
+document.querySelector('.pager').hidden = false;
+previous.addEventListener('click', () => movePage(-1));
+next.addEventListener('click', () => movePage(1));
+window.addEventListener('popstate', showPage);
+window.addEventListener('hashchange', showPage);
+showPage();
+</script>
 </body>
 </html>
