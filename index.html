@@ -53,7 +53,6 @@ h1 span {display:block;color:var(--accent)}
 .lead {max-width:32rem}
 .portrait {margin:0;position:relative;isolation:isolate;aspect-ratio:4/4.7;overflow:hidden;border:1px solid #ffffff26;border-radius:48% 48% 18px 18px / 26% 26% 18px 18px;background:#1a3932}
 .portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:53% 57%}
-.portrait::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0c1719e8 0%,transparent 47%),linear-gradient(112deg,#17362f45,transparent 52%,#142c2a40)}
 section {padding:clamp(44px,7vw,78px) 0;scroll-margin-top:18px}
 .card {background:linear-gradient(145deg,#19292c,var(--panel) 72%)}
 .featured {background:radial-gradient(ellipse at 100% 0%,#224639,transparent 65%),var(--panel)}
@@ -81,11 +80,14 @@ nav a[aria-current="page"] {color:var(--text);text-decoration:underline}
 .deck .hero {min-height:min(650px,calc(100svh - 122px))}
 .portrait {border:0;border-radius:0;background:transparent}
 .portrait img {
-  mask-image:linear-gradient(0deg,transparent 1%,#000 24%,#000 88%,transparent 100%),
-             linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);
+  mask-image:linear-gradient(to bottom,
+    transparent, #00000029 5%, #000000a6 12%, #000 21%,
+    #000 66%, #000000e0 75%, #0000008c 85%, #00000029 94%, transparent),
+    linear-gradient(to right,
+      transparent, #00000026 5%, #00000099 13%, #000 24%,
+      #000 77%, #00000099 88%, #00000026 96%, transparent);
   mask-composite:intersect;
 }
-.portrait::after {background:linear-gradient(0deg,#17372e9e,transparent 52%);mask-image:radial-gradient(ellipse at 53% 48%,#000 16%,transparent 73%)}
 .pager button {
   position:fixed;top:50%;z-index:3;transform:translateY(-50%);
   display:grid;place-items:center;width:46px;height:46px;padding:0;
