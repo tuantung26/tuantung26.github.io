@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ngô Tuấn Tùng, applied AI engineer in Hanoi. Selected work in multimodal RAG, MCP tool use, and LLM evaluation.">
+<meta name="theme-color" content="#101719">
+<title>Ngô Tuấn Tùng | Applied AI Engineering</title>
+<style>
+:root {color-scheme:dark;--bg:#101719;--panel:#172124;--text:#f0f5f2;--muted:#afc2bd;--line:#334448;--accent:#a7f3cc}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+a {color:var(--accent);text-underline-offset:.23em}
+a:hover {color:white}
+a:focus-visible {outline:2px solid var(--accent);outline-offset:5px}
+.wrap {width:min(1060px,calc(100% - 40px));margin:auto}
+header {border-bottom:1px solid var(--line)}
+nav {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+nav a {text-decoration:none}
+nav div {display:flex;gap:clamp(12px,3vw,28px)}
+.brand {color:var(--text);font-weight:750}
+.hero {padding:clamp(64px,10vw,120px) 0 65px}
+.eyebrow,.tags {color:var(--accent);font-family:ui-monospace,monospace;font-size:.9rem}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(2.8rem,8vw,6.3rem);letter-spacing:-.07em;line-height:1.03;margin:12px 0 20px}
+h2 {font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.15;margin-bottom:24px}
+h3 {font-size:1.34rem;letter-spacing:-.025em;line-height:1.3}
+.lead {font-size:clamp(1.15rem,2.5vw,1.45rem);max-width:690px;color:var(--muted)}
+.actions {display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.button {background:var(--accent);color:var(--bg);padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:700}
+.button:hover {background:white;color:var(--bg)}
+section {padding:46px 0;border-top:1px solid var(--line)}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card {border:1px solid var(--line);background:var(--panel);padding:clamp(19px,4vw,30px);border-radius:12px}
+.card p,.profile p,footer p {color:var(--muted);margin-top:10px}
+.card .tags {color:var(--accent);margin:0 0 10px}
+.card a {display:inline-block;margin-top:14px}
+.featured {grid-column:1/-1;border-color:#567768}
+.pipeline {display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:18px 0 0}
+.pipeline li {border:1px solid var(--line);border-radius:5px;padding:4px 10px;color:var(--muted)}
+.profile {display:grid;grid-template-columns:1fr 1fr;gap:28px}
+footer {padding:10px 0 32px}
+@media(max-width:620px){.grid,.profile{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top">Ngô Tuấn Tùng</a>
+<div><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</nav></header>
+<main class="wrap" id="top">
+<div class="hero">
+<p class="eyebrow">Applied AI Engineering · Hanoi, Vietnam</p>
+<h1>Ngô Tuấn Tùng</h1>
+<p class="lead">I build AI workflows that retrieve evidence, use tools, and can be evaluated step by step. My work spans multimodal document retrieval and LLM tool use in robotics.</p>
+<div class="actions"><a class="button" href="#work">View projects</a><a href="https://github.com/tuantung26">GitHub profile</a></div>
+</div>
+<section id="work" aria-labelledby="work-title">
+<h2 id="work-title">Selected projects</h2>
+<div class="grid">
+<article class="card featured">
+<p class="tags">Multimodal RAG · Document intelligence</p>
+<h3>VN-FinRAG</h3>
+<p>Financial PDFs bury important figures in tables and charts. This pipeline extracts Vietnamese and English text from PDFs, detects charts, and converts them into tabular data. At query time it can supply retrieved text, images, and extracted values to a vision-language model.</p>
+<ol class="pipeline" aria-label="Pipeline stages"><li>PDF ingestion</li><li>OCR and layout detection</li><li>Chart-to-table extraction</li><li>Milvus retrieval</li><li>Multimodal answer</li></ol>
+<a href="https://github.com/tuantung26/VN-FinRAG">Explore VN-FinRAG on GitHub</a>
+</article>
+<article class="card">
+<p class="tags">MCP · Vision · Robotics prototype</p>
+<h3>VELMA</h3>
+<p>A tabletop pick-and-place prototype for the SO-101 arm. A side camera finds the object and wrist-camera views refine its position. An MCP server exposes robot actions to an LLM client or a manual operator, with backends for MuJoCo and physical hardware.</p>
+<a href="https://github.com/tuantung26/VELMA">Explore VELMA on GitHub</a>
+</article>
+<article class="card">
+<p class="tags">Evaluation · RAG · Individual lab</p>
+<h3>Customer support RAG evaluation</h3>
+<p>A benchmark lab that runs customer-support questions through a RAG assistant and scores the outputs against reference answers. It separates retrieval checks from answer quality so a failed case can be investigated at the right stage.</p>
+<a href="https://github.com/tuantung26/K4-L3B-DAY14-NgoTuanTung-2A202602826-AIEvaluation">Explore the evaluation lab on GitHub</a>
+</article>
+</div>
+</section>
+<section id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Experience &amp; education</h2>
+<div class="profile">
+<article><h3>AI Engineer Intern</h3><p>FPT Information System · 2026</p><p>Developed LangChain-based RAG chatbots and agent workflows for internal use cases.</p></article>
+<article><h3>Artificial Intelligence</h3><p>FPT University, Hanoi</p><p>70% merit scholarship. Top 4 at the 2026 FPT University Calculus Olympiad.</p></article>
+</div>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Get in touch</h2>
+<p>For AI engineering opportunities and project collaborations.</p>
+<div class="actions"><a class="button" href="mailto:anhtung0x2006@gmail.com">Email me</a><a href="https://github.com/tuantung26">GitHub</a></div>
+</section>
+</main>
+<footer class="wrap"><p>Ngô Tuấn Tùng · Hanoi, Vietnam</p></footer>
+</body>
+</html>
