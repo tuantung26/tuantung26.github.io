@@ -158,6 +158,14 @@ nav a[aria-current="page"] {color:var(--text);text-decoration:underline}
 <p class="tags">Python · CatBoost · PyTorch · Scikit-learn · FashionSigLIP · Playwright</p>
 </article>
 <article class="card">
+<p class="tags">Multi-agent systems · MCP · ACL-first RAG · Production engineering</p>
+<h3>Glass-Box Enterprise Multi-Agent Assistant</h3>
+<p>Architected a multi-tenant assistant with FastAPI, LangGraph Supervisor, and six isolated MCP servers for HR, IT, Documents, Database, Email, and Calendar. HMAC-signed actor scopes, RBAC tool allowlists, and interrupt-based human approvals with payload fingerprinting protect every tool call.</p>
+<p>Built a local-first semantic RAG pipeline with ONNX multilingual-e5-small and Qdrant. Tenant, department, and owner ACLs are filtered in SQL before vector ranking to prevent cross-tenant data leakage.</p>
+<p>Engineered a Next.js Live Execution Studio that streams graph stages, latency, and RBAC gates over SSE, plus a zero-side-effect Role Perspective Simulator. Production hardening includes JWT access and rotating refresh tokens, Redis-backed authentication and rate limiting, Docker Compose, and 40 automated unit, integration, security, and end-to-end tests.</p>
+<p class="tags">FastAPI · LangGraph · MCP · Qdrant · Next.js · Redis · Docker Compose</p>
+</article>
+<article class="card">
 <p class="tags">MCP · Vision · Robotics prototype</p>
 <h3>VELMA</h3>
 <p>A tabletop pick-and-place prototype for the SO-101 arm. A side camera finds the object and wrist-camera views refine its position. An MCP server exposes robot actions to an LLM client or a manual operator, with backends for MuJoCo and physical hardware.</p>
